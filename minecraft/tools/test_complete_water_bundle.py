@@ -10,7 +10,7 @@ import unittest
 import zipfile
 from PIL import Image
 from build_complete_water_bundle import (ROOT,OLD_BUNDLE,WATER,COMPAT,OUTPUT,VERSION,RP,BP,
-    WATER_TEXTURES,validate_water_and_compat,updated_manifest,extract,build)
+    WATER_TEXTURES,SAND_ROOT,SAND_RESOURCES,SAND_BEHAVIOR,validate_water_and_compat,updated_manifest,extract,build)
 
 
 def sha(path):
@@ -39,11 +39,12 @@ class CompleteWaterTests(unittest.TestCase):
             self.assertIsNone(new.testzip());self.assertEqual(len(new.namelist()),len(set(new.namelist())))
             additions,overlap=validate_water_and_compat(old,water,compat)
             self.assertEqual(len(overlap),9);self.assertEqual(len(additions),90)
-            self.assertEqual(set(new.namelist()),set(old.namelist())|set(additions))
+            self.assertEqual(set(new.namelist()),set(old.namelist())|set(additions)|SAND_RESOURCES)
             self.assertEqual(json.loads(new.read('manifest.json')),json.loads(updated_manifest(old.read('manifest.json'),'rp')))
             for name in set(old.namelist())-overlap-{'manifest.json'}:
                 self.assertEqual(old.read(name),new.read(name),name)
             for name,data in additions.items():self.assertEqual(data,new.read(name),name)
+            for name in SAND_RESOURCES:self.assertEqual((SAND_ROOT/'resources'/name).read_bytes(),new.read(name),name)
             for name in overlap:
                 bc=json.loads(old.read(name))['minecraft:client_biome']['components']
                 wc=json.loads(water.read(name))['minecraft:client_biome']['components']
@@ -62,13 +63,15 @@ class CompleteWaterTests(unittest.TestCase):
             self.assertEqual(atlas['flowing_water_grey']['textures'],'textures/blocks/water_flow_grey')
             self.assertEqual(atlas['still_water_grey']['textures'],'textures/blocks/water_still_grey')
 
-    def test_behavior_unchanged_and_version_dependency(self):
+    def test_behavior_and_version_dependency(self):
         with zipfile.ZipFile(self.paths['old',BP]) as old,zipfile.ZipFile(self.paths['new',BP]) as new:
             self.assertIsNone(new.testzip());self.assertEqual(set(old.namelist()),set(new.namelist()))
             manifest=json.loads(new.read('manifest.json'))
             self.assertEqual(manifest,json.loads(updated_manifest(old.read('manifest.json'),'bp')))
             self.assertEqual(manifest['header']['version'],VERSION)
-            for name in set(old.namelist())-{'manifest.json'}:self.assertEqual(old.read(name),new.read(name),name)
+            for name in set(old.namelist())-{'manifest.json'}:
+                expected=(SAND_ROOT/'behavior'/name).read_bytes() if name in SAND_BEHAVIOR else old.read(name)
+                self.assertEqual(expected,new.read(name),name)
 
     def test_reject_tampered_compat(self):
         with zipfile.ZipFile(self.paths['old',RP]) as old,zipfile.ZipFile(WATER) as water,zipfile.ZipFile(COMPAT) as compat:
