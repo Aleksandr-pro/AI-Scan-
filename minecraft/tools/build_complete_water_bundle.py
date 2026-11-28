@@ -2,7 +2,7 @@
 """Integrate three-photo water and grass compatibility into the complete bundle.
 
 The original water PNGs and all 16 animation frames are copied without changes.
-Only the nine overlapping biome JSON files need a merge. This intentionally
+Nine biome JSON files are merged; footprint scripts add a sand particle. This intentionally
 creates a >100 MiB file, which is distributed as a GitHub Release asset rather
 than a Git blob. No third-party dependencies; run from any directory.
 """
@@ -20,11 +20,14 @@ from build_complete_snow_bundle import (ROOT, OUTPUT as OLD_BUNDLE, RP_UUID, BP_
 WATER=ROOT/'realistic-water-three-photos.mcpack'
 COMPAT=ROOT/'grass-water-compat.mcpack'
 OUTPUT=ROOT/'realistic-complete-water.mcaddon'
-VERSION=[1,0,5]
+VERSION=[1,0,6]
 OLD_VERSION=[1,0,4]
 RP='realistic-snow-resources.mcpack'
 BP='realistic-snow-behavior.mcpack'
 WATER_TEXTURES={'textures/blocks/water_still_grey.png','textures/blocks/water_flow_grey.png'}
+SAND_ROOT=ROOT/'sand-footprints'
+SAND_RESOURCES={'particles/sand_footprint.json','textures/particle/aegis_sand_footprint.png'}
+SAND_BEHAVIOR={'scripts/main.js','scripts/footsteps.js'}
 
 
 def validate_water_and_compat(base,water,compat):
@@ -91,15 +94,23 @@ def build():
         with zipfile.ZipFile(oldrp) as base,zipfile.ZipFile(WATER) as water,zipfile.ZipFile(COMPAT) as compat,zipfile.ZipFile(newrp,'w') as rp:
             if base.read(ICE_FILE)!=ICE_TEXTURE.read_bytes():raise ValueError('Old bundle does not contain current ice')
             water_files,overlap=validate_water_and_compat(base,water,compat)
+            if set(base.namelist()) & SAND_RESOURCES:raise ValueError('Sand particle collision')
+            if set(water_files) & SAND_RESOURCES:raise ValueError('Sand/water collision')
             for info in base.infolist():
                 name=info.filename
                 payload=updated_manifest(base.read(name),'rp') if name=='manifest.json' else water_files[name] if name in overlap else base.read(name)
                 rp.writestr(info,payload,compress_type=info.compress_type,compresslevel=9)
             for name in sorted(set(water_files)-overlap):entry(name,water_files[name],rp)
+            for name in sorted(SAND_RESOURCES):entry(name,(SAND_ROOT/'resources'/name).read_bytes(),rp)
         with zipfile.ZipFile(oldbp) as old,zipfile.ZipFile(newbp,'w') as bp:
             if old.testzip() is not None:raise ValueError('Bad old behavior pack')
             for info in old.infolist():
-                data=updated_manifest(old.read(info.filename),'bp') if info.filename=='manifest.json' else old.read(info.filename)
+                name=info.filename
+                if name in SAND_BEHAVIOR:
+                    if old.read(name)!=(ROOT/'snow-footprints/behavior'/name).read_bytes():
+                        raise ValueError(f'Unexpected old footprint script: {name}')
+                    data=(SAND_ROOT/'behavior'/name).read_bytes()
+                else:data=updated_manifest(old.read(name),'bp') if name=='manifest.json' else old.read(name)
                 bp.writestr(info,data,compress_type=info.compress_type,compresslevel=9)
         with zipfile.ZipFile(result,'w') as out:
             copy_stored_file(out,RP,newrp);copy_stored_file(out,BP,newbp)
