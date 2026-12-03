@@ -17,14 +17,14 @@ import zipfile
 ROOT=Path('minecraft')
 SOURCE=ROOT/'realistic-dirt'
 PACK=ROOT/'realistic-dirt.mcpack'
-VERSION=[2,7,11]
+VERSION=[2,7,12]
 COLORS=('black','white','pink')
 NEW=('textures/blocks/packed_mud.png','textures/blocks/concrete_white.png',
      'textures/blocks/concrete_red.png','textures/blocks/stripped_oak_log.png',
      'textures/blocks/stone_andesite.png','textures/blocks/flower_pot.png',
      'textures/blocks/oak_shelf.png','textures/blocks/copper_block.png',
      'textures/blocks/ice.png',
-     'textures/entity/shield.png',
+     'textures/entity/shield.png', 'textures/items/wood_sword.png',
      'textures/models/armor/elytra.png', 'textures/items/elytra.png',
      'textures/items/broken_elytra.png',
      *(f'textures/blocks/photo_stained_glass_{c}_pane_edge.png' for c in COLORS))
