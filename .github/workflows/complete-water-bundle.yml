@@ -9,6 +9,10 @@ on:
       - 'minecraft/tools/test_complete_water_bundle.py'
       - 'minecraft/vanilla-client-biomes-1.26.30.5/**'
       - 'minecraft/ice-reference/**'
+      - 'minecraft/iron-sword-reference/**'
+      - 'minecraft/realistic-dirt/textures/items/iron_sword.png'
+      - 'minecraft/tools/prepare_iron_sword.py'
+      - 'minecraft/tools/test_iron_sword.py'
       - 'minecraft/wooden-sword-reference/**'
       - 'minecraft/realistic-dirt/textures/items/wood_sword.png'
       - 'minecraft/tools/prepare_wooden_sword.py'
@@ -27,6 +31,10 @@ on:
       - 'minecraft/tools/test_complete_water_bundle.py'
       - 'minecraft/vanilla-client-biomes-1.26.30.5/**'
       - 'minecraft/ice-reference/**'
+      - 'minecraft/iron-sword-reference/**'
+      - 'minecraft/realistic-dirt/textures/items/iron_sword.png'
+      - 'minecraft/tools/prepare_iron_sword.py'
+      - 'minecraft/tools/test_iron_sword.py'
       - 'minecraft/wooden-sword-reference/**'
       - 'minecraft/realistic-dirt/textures/items/wood_sword.png'
       - 'minecraft/tools/prepare_wooden_sword.py'
@@ -54,13 +62,14 @@ jobs:
       - run: python minecraft/tools/test_complete_water_bundle.py -v
       - run: python minecraft/tools/test_sand_footprints.py -v
       - run: python minecraft/tools/test_wooden_sword.py -v
+      - run: python minecraft/tools/test_iron_sword.py -v
       - name: Publish immutable release asset
         if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'arena/f464359f-ai-scan')
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          tag=realistic-complete-water-v1.0.7
+          tag=realistic-complete-water-v1.0.8
           target="$GITHUB_SHA"
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             target="${{ github.event.pull_request.head.sha }}"
@@ -71,5 +80,5 @@ jobs:
           fi
           gh release create "$tag" minecraft/realistic-complete-water.mcaddon \
             --target "$target" \
-            --title 'Текстурпак, вода и следы — v1.0.7' \
-            --notes 'Единый комплект с водой, совместимостью травы следами игроков на снегу и песке и деревянным мечом. Результат в игре не проверен.'
+            --title 'Текстурпак, вода и следы — v1.0.8' \
+            --notes 'Единый комплект с водой, совместимостью травы следами игроков на снегу и песке а также деревянным и железным мечами. Результат в игре не проверен.'
