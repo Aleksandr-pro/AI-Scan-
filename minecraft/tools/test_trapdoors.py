@@ -56,8 +56,8 @@ class TrapdoorsTest(unittest.TestCase):
         if BASELINE is None:self.skipTest('pass --baseline /path/to/v2.7.16.mcpack')
         with zipfile.ZipFile(BASELINE) as old,zipfile.ZipFile(BASE) as new:
             self.assertEqual(set(new.namelist()),set(old.namelist())|FILES)
-            m=json.loads(old.read('manifest.json'));m['header']['version']=[2,7,17]
-            for mod in m['modules']:mod['version']=[2,7,17]
+            m=json.loads(old.read('manifest.json'));m['header']['version']=[2,7,18]
+            for mod in m['modules']:mod['version']=[2,7,18]
             self.assertEqual(m,json.loads(new.read('manifest.json')))
             atlas=json.loads(old.read('textures/terrain_texture.json'))
             vanilla=read_vanilla(ROOT/'catalog-source/bedrock-1.26.30.5/vanilla-terrain.json')['texture_data']

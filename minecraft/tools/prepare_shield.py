@@ -30,10 +30,10 @@ def make():
     front=front.resize((12*S,22*S),Image.Resampling.LANCZOS)
     back=back.resize((12*S,22*S),Image.Resampling.LANCZOS)
     atlas=Image.open(REF/'vanilla-shield.png').convert('RGBA').resize((64*S,64*S),Image.Resampling.NEAREST)
-    # Cuboid [12,22,1], box UV [0,0]. North is back (1,1), south
-    # is front (14,1); two 1-pixel side faces and top/bottom complete it.
-    atlas.paste(back,(1*S,1*S))
-    atlas.paste(front,(14*S,1*S))
+    # Correct the two large faces as reported from in-game use: exterior first,
+    # interior second. Leave the sides, rim and handle unchanged.
+    atlas.paste(front,(1*S,1*S))
+    atlas.paste(back,(14*S,1*S))
     edge=image.crop((1140,40,1210,791)).resize((S,22*S),Image.Resampling.LANCZOS).convert('RGBA')
     atlas.paste(edge,(0,1*S));atlas.paste(edge,(13*S,1*S))
     metal=image.crop((90,72,530,96)).resize((12*S,S),Image.Resampling.LANCZOS).convert('RGBA')
