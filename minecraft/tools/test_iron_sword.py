@@ -13,7 +13,7 @@ from build_complete_water_bundle import OUTPUT as FULL, RP, BP
 
 BASELINE=None
 ITEM='textures/items/iron_sword.png'
-VERSION=[2,7,14]
+VERSION=[2,7,15]
 
 class IronSwordTest(unittest.TestCase):
     def test_reference_and_item_mapping(self):

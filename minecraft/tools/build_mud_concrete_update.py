@@ -17,13 +17,13 @@ import zipfile
 ROOT=Path('minecraft')
 SOURCE=ROOT/'realistic-dirt'
 PACK=ROOT/'realistic-dirt.mcpack'
-VERSION=[2,7,14]
+VERSION=[2,7,15]
 COLORS=('black','white','pink')
 NEW=('textures/blocks/packed_mud.png','textures/blocks/concrete_white.png',
      'textures/blocks/concrete_red.png','textures/blocks/stripped_oak_log.png',
      'textures/blocks/stone_andesite.png','textures/blocks/flower_pot.png',
      'textures/blocks/oak_shelf.png','textures/blocks/copper_block.png',
-     'textures/blocks/ice.png',
+     'textures/blocks/ice.png', 'textures/blocks/lava_still.png', 'textures/blocks/lava_flow.png',
      *(f'textures/blocks/{name}.png' for name in ('piston_side','piston_bottom','piston_inner','piston_top_normal','piston_top_sticky')),
      'textures/entity/pistonarm/pistonArm.png','textures/entity/pistonarm/pistonArmSticky.png',
      'textures/entity/shield.png', 'textures/items/wood_sword.png', 'textures/items/iron_sword.png',
@@ -48,6 +48,9 @@ def main():
     terrain['texture_data']['copper_block']={'textures':'textures/blocks/copper_block'}
     # Ordinary ice only; packed, blue and frosted ice use different paths.
     terrain['texture_data']['ice']={'textures':'textures/blocks/ice'}
+    # Vanilla fluid UV mapping; existing vanilla flipbook entries animate them.
+    terrain['texture_data']['still_lava']={'textures':'textures/blocks/lava_still'}
+    terrain['texture_data']['flowing_lava']={'quad':1,'textures':'textures/blocks/lava_flow'}
     # Explicit Bedrock sample stage arrays: retain the client's growth indices.
     for key,prefix,count in (('wheat','wheat',8),('carrots','carrots',4),('potatoes','potatoes',4),('beetroot','beetroots',4)):
         terrain['texture_data'][key]={'textures':[f'textures/blocks/{prefix}_stage_{i}' for i in range(count)]}

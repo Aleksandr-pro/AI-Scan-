@@ -1657,6 +1657,13 @@
       "textures": [
         "textures/blocks/piston_bottom"
       ]
+    },
+    "still_lava": {
+      "textures": "textures/blocks/lava_still"
+    },
+    "flowing_lava": {
+      "quad": 1,
+      "textures": "textures/blocks/lava_flow"
     }
   }
 }
