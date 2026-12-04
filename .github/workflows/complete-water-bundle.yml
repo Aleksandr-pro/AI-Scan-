@@ -9,6 +9,11 @@ on:
       - 'minecraft/tools/test_complete_water_bundle.py'
       - 'minecraft/vanilla-client-biomes-1.26.30.5/**'
       - 'minecraft/ice-reference/**'
+      - 'minecraft/soil-reference/**'
+      - 'minecraft/tools/prepare_soil.py'
+      - 'minecraft/tools/test_soil.py'
+      - 'minecraft/realistic-dirt/textures/blocks/coarse_dirt.png'
+      - 'minecraft/realistic-dirt/textures/blocks/dirt_with_roots.png'
       - 'minecraft/lava-reference/**'
       - 'minecraft/realistic-dirt/textures/blocks/lava*'
       - 'minecraft/tools/prepare_lava.py'
@@ -40,6 +45,11 @@ on:
       - 'minecraft/tools/test_complete_water_bundle.py'
       - 'minecraft/vanilla-client-biomes-1.26.30.5/**'
       - 'minecraft/ice-reference/**'
+      - 'minecraft/soil-reference/**'
+      - 'minecraft/tools/prepare_soil.py'
+      - 'minecraft/tools/test_soil.py'
+      - 'minecraft/realistic-dirt/textures/blocks/coarse_dirt.png'
+      - 'minecraft/realistic-dirt/textures/blocks/dirt_with_roots.png'
       - 'minecraft/lava-reference/**'
       - 'minecraft/realistic-dirt/textures/blocks/lava*'
       - 'minecraft/tools/prepare_lava.py'
@@ -83,13 +93,14 @@ jobs:
       - run: python minecraft/tools/test_iron_sword.py -v
       - run: python minecraft/tools/test_pistons_and_crops.py -v
       - run: python minecraft/tools/test_lava.py -v
+      - run: python minecraft/tools/test_soil.py -v
       - name: Publish immutable release asset
         if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'arena/f464359f-ai-scan')
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          tag=realistic-complete-water-v1.0.10
+          tag=realistic-complete-water-v1.0.11
           target="$GITHUB_SHA"
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             target="${{ github.event.pull_request.head.sha }}"
@@ -100,5 +111,5 @@ jobs:
           fi
           gh release create "$tag" minecraft/realistic-complete-water.mcaddon \
             --target "$target" \
-            --title 'Текстурпак, вода и следы — v1.0.10' \
+            --title 'Текстурпак, вода и следы — v1.0.11' \
             --notes 'Единый комплект с водой, совместимостью травы следами игроков на снегу и песке а также лавой, мечами, поршнями и назначениями культур. Результат в игре не проверен.'

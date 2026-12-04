@@ -1664,6 +1664,12 @@
     "flowing_lava": {
       "quad": 1,
       "textures": "textures/blocks/lava_flow"
+    },
+    "coarse_dirt": {
+      "textures": "textures/blocks/coarse_dirt"
+    },
+    "dirt_with_roots": {
+      "textures": "textures/blocks/dirt_with_roots"
     }
   }
 }

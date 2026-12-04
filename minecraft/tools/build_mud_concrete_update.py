@@ -17,9 +17,9 @@ import zipfile
 ROOT=Path('minecraft')
 SOURCE=ROOT/'realistic-dirt'
 PACK=ROOT/'realistic-dirt.mcpack'
-VERSION=[2,7,15]
+VERSION=[2,7,16]
 COLORS=('black','white','pink')
-NEW=('textures/blocks/packed_mud.png','textures/blocks/concrete_white.png',
+NEW=('textures/blocks/coarse_dirt.png','textures/blocks/dirt_with_roots.png','textures/blocks/packed_mud.png','textures/blocks/concrete_white.png',
      'textures/blocks/concrete_red.png','textures/blocks/stripped_oak_log.png',
      'textures/blocks/stone_andesite.png','textures/blocks/flower_pot.png',
      'textures/blocks/oak_shelf.png','textures/blocks/copper_block.png',
@@ -48,6 +48,9 @@ def main():
     terrain['texture_data']['copper_block']={'textures':'textures/blocks/copper_block'}
     # Ordinary ice only; packed, blue and frosted ice use different paths.
     terrain['texture_data']['ice']={'textures':'textures/blocks/ice'}
+    # Distinct vanilla atlas keys: ordinary dirt and grass remain unchanged.
+    for name in ('coarse_dirt','dirt_with_roots'):
+        terrain['texture_data'][name]={'textures':f'textures/blocks/{name}'}
     # Vanilla fluid UV mapping; existing vanilla flipbook entries animate them.
     terrain['texture_data']['still_lava']={'textures':'textures/blocks/lava_still'}
     terrain['texture_data']['flowing_lava']={'quad':1,'textures':'textures/blocks/lava_flow'}
