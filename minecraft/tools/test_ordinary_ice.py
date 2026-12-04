@@ -14,7 +14,7 @@ from build_complete_snow_bundle import OUTPUT, BASE, ICE_FILE, BUNDLE_VERSION, p
 
 ROOT=Path('minecraft')
 BASELINE=None
-VERSION=[2,7,16]
+VERSION=[2,7,17]
 
 
 def vanilla(name):
@@ -48,7 +48,6 @@ class OrdinaryIceTests(unittest.TestCase):
         self.assertEqual(prepare_ordinary_ice.MAIN_OUTPUT.read_bytes(),prepare_ordinary_ice.OUTPUT.read_bytes())
         with zipfile.ZipFile(BASE) as main:
             self.assertIsNone(main.testzip())
-            self.assertLess(BASE.stat().st_size,100*1024*1024)
             self.assertEqual(main.read(ICE_FILE),prepare_ordinary_ice.OUTPUT.read_bytes())
             self.assertEqual(json.loads(main.read('textures/terrain_texture.json'))['texture_data']['ice'],{'textures':'textures/blocks/ice'})
             manifest=json.loads(main.read('manifest.json'))

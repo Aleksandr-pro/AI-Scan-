@@ -2,7 +2,9 @@ name: Snow and copper textures
 on:
   push:
     paths:
-      - 'minecraft/realistic-dirt.mcpack'
+      - 'minecraft/realistic-dirt/**'
+      - 'minecraft/realistic-dirt-archive-inventory.json'
+      - 'minecraft/tools/build_mud_concrete_update.py'
       - 'minecraft/realistic-dirt/textures/blocks/*snow*.png'
       - 'minecraft/tools/*snow_normal.py'
       - 'minecraft/tools/*copper_block.py'
@@ -10,7 +12,9 @@ on:
       - '.github/workflows/snow-normal.yml'
   pull_request:
     paths:
-      - 'minecraft/realistic-dirt.mcpack'
+      - 'minecraft/realistic-dirt/**'
+      - 'minecraft/realistic-dirt-archive-inventory.json'
+      - 'minecraft/tools/build_mud_concrete_update.py'
       - 'minecraft/realistic-dirt/textures/blocks/*snow*.png'
       - 'minecraft/tools/*snow_normal.py'
       - 'minecraft/tools/*copper_block.py'
@@ -28,6 +32,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==13.0.0
+      - run: python minecraft/tools/build_mud_concrete_update.py
       - run: python minecraft/tools/test_snow_normal.py -v
       - run: python minecraft/tools/test_copper_block.py -v
       - run: python minecraft/tools/verify_pack.py

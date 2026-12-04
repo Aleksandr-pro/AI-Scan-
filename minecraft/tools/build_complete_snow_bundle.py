@@ -4,7 +4,7 @@
 The output contains one combined resource pack and one behavior pack. It
 preserves the main-pack assets, including ordinary ice, and copies the exact
 footprint particle, texture and scripts from the existing addon. Selected PNGs
-are losslessly recompressed to stay under GitHub's per-file limit. Distinct bundle UUIDs prevent
+are losslessly recompressed; intermediate archives are not committed. Distinct bundle UUIDs prevent
 silently replacing the user's existing standalone packs. They must not be
 activated together: two behavior packs would generate duplicate footprints.
 Run from any directory; only Python's standard library is required.
@@ -22,13 +22,12 @@ ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'realistic-dirt.mcpack'
 FOOTPRINTS=ROOT/'snow-footprints.mcaddon'
 OUTPUT=ROOT/'realistic-snow-complete.mcaddon'
-LIMIT=100*1024*1024
 RP_UUID='c8c5c07b-11b4-4a7a-bd2c-c01bfc330b56'
 RP_MODULE_UUID='f6d52832-f7ec-47e4-bdc3-0af1e104af02'
 BP_UUID='794f903e-2d1b-48fe-a080-ce4f08b428fd'
 BP_DATA_UUID='7d7ec5ba-5557-4136-8168-8ec16920449a'
 BP_SCRIPT_UUID='e7d7008f-1b2e-4bd7-a795-fc70f239738c'
-BUNDLE_VERSION=[1,0,9]
+BUNDLE_VERSION=[1,0,10]
 ICE_FILE='textures/blocks/ice.png'
 ICE_TEXTURE=ROOT/'ice-reference/ice.png'
 OPTIMIZED=ROOT/'ice-bundle-optimized'
@@ -168,11 +167,9 @@ def main():
         with zipfile.ZipFile(final,'w') as out:
             copy_stored_file(out,'realistic-snow-resources.mcpack',rp_file)
             copy_stored_file(out,'realistic-snow-behavior.mcpack',bp_file)
-        if final.stat().st_size >= LIMIT:
-            raise ValueError(f'Combined addon exceeds GitHub single-file limit: {final.stat().st_size}')
         with zipfile.ZipFile(final) as check:
             if check.testzip() is not None:raise ValueError('Corrupt combined addon')
         final.replace(OUTPUT)
-    print(f'Built {OUTPUT}: {OUTPUT.stat().st_size} bytes (limit {LIMIT})')
+    print(f'Built {OUTPUT}: {OUTPUT.stat().st_size} bytes')
 
 if __name__=='__main__':main()

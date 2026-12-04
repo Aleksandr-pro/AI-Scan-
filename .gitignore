@@ -28,3 +28,7 @@ minecraft/realistic-complete-automatic.mcaddon
 
 # Full-resolution water bundle is published as a release asset, not a Git blob.
 minecraft/realistic-complete-water.mcaddon
+
+# Rebuild intermediate archives locally; source files and inventory are tracked.
+minecraft/realistic-dirt.mcpack
+minecraft/realistic-snow-complete.mcaddon
