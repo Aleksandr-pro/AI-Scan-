@@ -17,13 +17,15 @@ import zipfile
 ROOT=Path('minecraft')
 SOURCE=ROOT/'realistic-dirt'
 PACK=ROOT/'realistic-dirt.mcpack'
-VERSION=[2,7,13]
+VERSION=[2,7,14]
 COLORS=('black','white','pink')
 NEW=('textures/blocks/packed_mud.png','textures/blocks/concrete_white.png',
      'textures/blocks/concrete_red.png','textures/blocks/stripped_oak_log.png',
      'textures/blocks/stone_andesite.png','textures/blocks/flower_pot.png',
      'textures/blocks/oak_shelf.png','textures/blocks/copper_block.png',
      'textures/blocks/ice.png',
+     *(f'textures/blocks/{name}.png' for name in ('piston_side','piston_bottom','piston_inner','piston_top_normal','piston_top_sticky')),
+     'textures/entity/pistonarm/pistonArm.png','textures/entity/pistonarm/pistonArmSticky.png',
      'textures/entity/shield.png', 'textures/items/wood_sword.png', 'textures/items/iron_sword.png',
      'textures/models/armor/elytra.png', 'textures/items/elytra.png',
      'textures/items/broken_elytra.png',
@@ -46,6 +48,13 @@ def main():
     terrain['texture_data']['copper_block']={'textures':'textures/blocks/copper_block'}
     # Ordinary ice only; packed, blue and frosted ice use different paths.
     terrain['texture_data']['ice']={'textures':'textures/blocks/ice'}
+    # Explicit Bedrock sample stage arrays: retain the client's growth indices.
+    for key,prefix,count in (('wheat','wheat',8),('carrots','carrots',4),('potatoes','potatoes',4),('beetroot','beetroots',4)):
+        terrain['texture_data'][key]={'textures':[f'textures/blocks/{prefix}_stage_{i}' for i in range(count)]}
+    # Piston base is shared; the visible moving head comes from the entity atlas.
+    for key,path in (('piston_top','piston_inner'),('piston_top_normal','piston_top_normal'),
+                     ('piston_top_sticky','piston_top_sticky'),('piston_side','piston_side'),('piston_bottom','piston_bottom')):
+        terrain['texture_data'][key]={'textures':[f'textures/blocks/{path}']}
     # Vanilla uses the same texture for natural andesite, its slabs, stairs
     # and wall. The polished-andesite texture remains untouched.
     for key in ('andesite','andesite_slab','andesite_wall'):

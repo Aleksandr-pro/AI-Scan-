@@ -13,7 +13,7 @@ from build_complete_snow_bundle import BASE,OUTPUT,png_semantic_content
 REF=Path('minecraft/shield-reference')
 PATH='textures/entity/shield.png'
 BASELINE=None
-VERSION=[2,7,13]
+VERSION=[2,7,14]
 
 class ShieldTests(unittest.TestCase):
     def test_vanilla_reference_paths_and_uv(self):
