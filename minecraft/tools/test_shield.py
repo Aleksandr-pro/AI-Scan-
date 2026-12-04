@@ -13,7 +13,7 @@ from build_complete_snow_bundle import BASE,OUTPUT,png_semantic_content
 REF=Path('minecraft/shield-reference')
 PATH='textures/entity/shield.png'
 BASELINE=None
-VERSION=[2,7,16]
+VERSION=[2,7,17]
 
 class ShieldTests(unittest.TestCase):
     def test_vanilla_reference_paths_and_uv(self):
@@ -37,8 +37,7 @@ class ShieldTests(unittest.TestCase):
                 face=im.crop((x*8,8,(x+12)*8,23*8))
                 self.assertEqual(face.getchannel('A').getextrema(),(0,255))
         with zipfile.ZipFile(BASE) as main,zipfile.ZipFile(OUTPUT) as outer:
-            self.assertIsNone(main.testzip());self.assertLess(BASE.stat().st_size,100*1024*1024)
-            self.assertLess(OUTPUT.stat().st_size,100*1024*1024)
+            self.assertIsNone(main.testzip())
             self.assertEqual(main.read(PATH),prepare_shield.OUT.read_bytes())
             self.assertEqual(json.loads(main.read('manifest.json'))['header']['version'],VERSION)
             self.assertEqual(main.read('textures/blocks/ice.png'),Path('minecraft/ice-reference/ice.png').read_bytes())

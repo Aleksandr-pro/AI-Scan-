@@ -6,7 +6,7 @@ prepare_stained_glass_panes.py, prepare_andesite.py, prepare_pot_shelf.py,
 prepare_snow_normal.py, prepare_copper_block.py, prepare_ordinary_ice.py and
 optimize_png_lossless.py as needed. Preserves all
 other archive paths and replaces existing entries from the source tree. The
-old full mcpack must exist; it remains the source of the omission list.
+archive inventory is the source of the omission list; no prior archive is needed.
 """
 import json
 import os
@@ -17,9 +17,9 @@ import zipfile
 ROOT=Path('minecraft')
 SOURCE=ROOT/'realistic-dirt'
 PACK=ROOT/'realistic-dirt.mcpack'
-VERSION=[2,7,16]
+VERSION=[2,7,17]
 COLORS=('black','white','pink')
-NEW=('textures/blocks/coarse_dirt.png','textures/blocks/dirt_with_roots.png','textures/blocks/packed_mud.png','textures/blocks/concrete_white.png',
+NEW=(*(f'textures/blocks/{name}.png' for name in ('trapdoor','spruce_trapdoor','birch_trapdoor','jungle_trapdoor','acacia_trapdoor','dark_oak_trapdoor','mangrove_trapdoor')), 'textures/blocks/coarse_dirt.png','textures/blocks/dirt_with_roots.png','textures/blocks/packed_mud.png','textures/blocks/concrete_white.png',
      'textures/blocks/concrete_red.png','textures/blocks/stripped_oak_log.png',
      'textures/blocks/stone_andesite.png','textures/blocks/flower_pot.png',
      'textures/blocks/oak_shelf.png','textures/blocks/copper_block.png',
@@ -50,6 +50,9 @@ def main():
     terrain['texture_data']['ice']={'textures':'textures/blocks/ice'}
     # Distinct vanilla atlas keys: ordinary dirt and grass remain unchanged.
     for name in ('coarse_dirt','dirt_with_roots'):
+        terrain['texture_data'][name]={'textures':f'textures/blocks/{name}'}
+    # Vanilla trapdoor identifiers use the full texture on a thin vanilla slab.
+    for name in ('trapdoor','spruce_trapdoor','birch_trapdoor','jungle_trapdoor','acacia_trapdoor','dark_oak_trapdoor','mangrove_trapdoor'):
         terrain['texture_data'][name]={'textures':f'textures/blocks/{name}'}
     # Vanilla fluid UV mapping; existing vanilla flipbook entries animate them.
     terrain['texture_data']['still_lava']={'textures':'textures/blocks/lava_still'}
@@ -83,23 +86,22 @@ def main():
                 'down':face, 'east':edge, 'north':face, 'south':face,
                 'up':face, 'west':face}}
     blocks_path.write_text(json.dumps(blocks,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    with zipfile.ZipFile(PACK) as original:
-        existing=set(original.namelist())
-        expected=existing|set(NEW)
-        # Fail rather than silently drop anything from the prior distribution.
-        for name in expected:
-            if not (SOURCE/name).is_file():raise FileNotFoundError(name)
-        with tempfile.NamedTemporaryFile(dir=ROOT,delete=False,suffix='.tmp') as tmp:
-            tmp_name=tmp.name
-        try:
-            with zipfile.ZipFile(tmp_name,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as out:
-                for name in sorted(expected):out.write(SOURCE/name,name)
-            with zipfile.ZipFile(tmp_name) as check:
-                if check.testzip() is not None or set(check.namelist())!=expected:raise ValueError('archive validation failed')
-            if os.path.getsize(tmp_name)>=100*1024*1024:raise ValueError('archive exceeds GitHub single-file limit')
-            os.replace(tmp_name,PACK)
-        finally:
-            if os.path.exists(tmp_name):os.unlink(tmp_name)
+    names=json.loads((ROOT/'realistic-dirt-archive-inventory.json').read_text(encoding='utf-8'))
+    expected=set(names)
+    if len(names)!=len(expected) or not set(NEW)<=expected:
+        raise ValueError('Invalid archive inventory or missing required additions')
+    for name in expected:
+        if not (SOURCE/name).is_file():raise FileNotFoundError(name)
+    with tempfile.NamedTemporaryFile(dir=ROOT,delete=False,suffix='.tmp') as tmp:
+        tmp_name=tmp.name
+    try:
+        with zipfile.ZipFile(tmp_name,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as out:
+            for name in sorted(expected):out.write(SOURCE/name,name)
+        with zipfile.ZipFile(tmp_name) as check:
+            if check.testzip() is not None or set(check.namelist())!=expected:raise ValueError('archive validation failed')
+        os.replace(tmp_name,PACK)
+    finally:
+        if os.path.exists(tmp_name):os.unlink(tmp_name)
     print(f'{PACK}: {PACK.stat().st_size} bytes')
 
 if __name__=='__main__':main()

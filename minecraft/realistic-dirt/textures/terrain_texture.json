@@ -1670,6 +1670,27 @@
     },
     "dirt_with_roots": {
       "textures": "textures/blocks/dirt_with_roots"
+    },
+    "trapdoor": {
+      "textures": "textures/blocks/trapdoor"
+    },
+    "spruce_trapdoor": {
+      "textures": "textures/blocks/spruce_trapdoor"
+    },
+    "birch_trapdoor": {
+      "textures": "textures/blocks/birch_trapdoor"
+    },
+    "jungle_trapdoor": {
+      "textures": "textures/blocks/jungle_trapdoor"
+    },
+    "acacia_trapdoor": {
+      "textures": "textures/blocks/acacia_trapdoor"
+    },
+    "dark_oak_trapdoor": {
+      "textures": "textures/blocks/dark_oak_trapdoor"
+    },
+    "mangrove_trapdoor": {
+      "textures": "textures/blocks/mangrove_trapdoor"
     }
   }
 }

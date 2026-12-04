@@ -4,7 +4,9 @@ on:
   push:
     paths:
       - 'КАТАЛОГ-МАЙНКРАФТ.md'
-      - 'minecraft/realistic-dirt.mcpack'
+      - 'minecraft/realistic-dirt/**'
+      - 'minecraft/realistic-dirt-archive-inventory.json'
+      - 'minecraft/tools/build_mud_concrete_update.py'
       - 'minecraft/catalog-source/**'
       - 'minecraft/tools/build_texture_catalog.py'
       - 'minecraft/tools/test_texture_catalog.py'
@@ -12,7 +14,9 @@ on:
   pull_request:
     paths:
       - 'КАТАЛОГ-МАЙНКРАФТ.md'
-      - 'minecraft/realistic-dirt.mcpack'
+      - 'minecraft/realistic-dirt/**'
+      - 'minecraft/realistic-dirt-archive-inventory.json'
+      - 'minecraft/tools/build_mud_concrete_update.py'
       - 'minecraft/catalog-source/**'
       - 'minecraft/tools/build_texture_catalog.py'
       - 'minecraft/tools/test_texture_catalog.py'
@@ -27,5 +31,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python minecraft/tools/build_mud_concrete_update.py
       - name: Check historical snapshot and generator determinism
         run: python3 minecraft/tools/test_texture_catalog.py -v

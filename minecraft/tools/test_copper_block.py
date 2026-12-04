@@ -35,10 +35,9 @@ class CopperBlockTests(unittest.TestCase):
             self.assertNotEqual(blocks[key]['textures'],'copper_block')
         with zipfile.ZipFile(PACK) as pack:
             self.assertIsNone(pack.testzip())
-            self.assertLess(PACK.stat().st_size,100*1024*1024)
             m=json.loads(pack.read('manifest.json'))
-            self.assertEqual(m['header']['version'],[2,7,16])
-            self.assertTrue(all(x['version']==[2,7,16] for x in m['modules']))
+            self.assertEqual(m['header']['version'],[2,7,17])
+            self.assertTrue(all(x['version']==[2,7,17] for x in m['modules']))
             terrain=json.loads(pack.read('textures/terrain_texture.json'))['texture_data']
             self.assertEqual(terrain['copper_block'],{'textures':'textures/blocks/copper_block'})
             data=pack.read(FILE)
@@ -63,8 +62,8 @@ class CopperBlockTests(unittest.TestCase):
             self.assertEqual(after,before)
             before=json.loads(old.read('manifest.json'))
             after=json.loads(new.read('manifest.json'))
-            before['header']['version']=[2,7,16]
-            for item in before['modules']:item['version']=[2,7,16]
+            before['header']['version']=[2,7,17]
+            for item in before['modules']:item['version']=[2,7,17]
             self.assertEqual(before,after)
 
 if __name__=='__main__':

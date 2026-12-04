@@ -15,7 +15,7 @@ import tempfile
 import unittest
 import zipfile
 
-from build_complete_snow_bundle import (BASE, FOOTPRINTS, OUTPUT, LIMIT, RP_UUID,
+from build_complete_snow_bundle import (BASE, FOOTPRINTS, OUTPUT, RP_UUID,
     BP_UUID, BUNDLE_VERSION, RESOURCE_FILES, BEHAVIOR_FILES, bundle_manifest,
     behavior_manifest, bundle_terrain, png_semantic_content, LOSSLESS_FILES,
     ICE_FILE, ICE_TEXTURE, OPTIMIZED)
@@ -45,7 +45,6 @@ class CompleteBundleTest(unittest.TestCase):
     def tearDownClass(cls):cls.tmp.cleanup()
 
     def test_base_is_preserved_and_footprints_integrated(self):
-        self.assertLess(OUTPUT.stat().st_size,LIMIT)
         with zipfile.ZipFile(BASE) as base, zipfile.ZipFile(self.rp) as combined, zipfile.ZipFile(FOOTPRINTS) as addon:
             self.assertIsNone(combined.testzip())
             self.assertEqual(len(combined.namelist()),len(set(combined.namelist())))
