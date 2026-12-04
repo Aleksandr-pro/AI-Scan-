@@ -13,7 +13,7 @@ from build_complete_water_bundle import OUTPUT as FULL, RP
 
 BASELINE=None
 ITEM='textures/items/wood_sword.png'
-VERSION=[2,7,13]
+VERSION=[2,7,14]
 
 class WoodenSwordTest(unittest.TestCase):
     def test_mojang_item_mapping_and_art(self):
