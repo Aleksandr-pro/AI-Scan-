@@ -163,5 +163,10 @@
       "up": "barrel_side",
       "west": "barrel_side"
     }
+  },
+  "magma": {
+    "isotropic": true,
+    "sound": "stone",
+    "textures": "magma"
   }
 }

@@ -13,7 +13,7 @@ from build_complete_water_bundle import OUTPUT,RP,BP
 
 ROOT=Path('minecraft')
 BASELINE=None
-VERSION=[2,7,20]
+VERSION=[2,7,21]
 FILES={'textures/blocks/lava_still.png','textures/blocks/lava_flow.png'}
 KEYS=('still_lava','flowing_lava')
 
