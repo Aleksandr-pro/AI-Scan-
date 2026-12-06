@@ -1727,6 +1727,9 @@
     },
     "photo_carpet_black": {
       "textures": "textures/blocks/photo_carpet_black"
+    },
+    "iron_trapdoor": {
+      "textures": "textures/blocks/iron_trapdoor"
     }
   }
 }

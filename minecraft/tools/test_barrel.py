@@ -55,8 +55,8 @@ class BarrelTest(unittest.TestCase):
         if BASELINE is None:self.skipTest('pass --baseline /path/to/v2.7.18.mcpack')
         with zipfile.ZipFile(BASELINE) as old,zipfile.ZipFile(BASE) as new:
             self.assertEqual(set(new.namelist()),set(old.namelist())|FILES)
-            manifest=json.loads(old.read('manifest.json'));manifest['header']['version']=[2,7,22]
-            for module in manifest['modules']:module['version']=[2,7,22]
+            manifest=json.loads(old.read('manifest.json'));manifest['header']['version']=[2,7,23]
+            for module in manifest['modules']:module['version']=[2,7,23]
             self.assertEqual(manifest,json.loads(new.read('manifest.json')))
             blocks=json.loads(old.read('blocks.json'));blocks['barrel']=data(ROOT/'catalog-source/bedrock-1.26.30.5/vanilla-blocks.json')['barrel']
             self.assertEqual(blocks,json.loads(new.read('blocks.json')))
