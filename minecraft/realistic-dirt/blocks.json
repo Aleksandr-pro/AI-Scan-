@@ -168,5 +168,25 @@
     "isotropic": true,
     "sound": "stone",
     "textures": "magma"
+  },
+  "white_carpet": {
+    "sound": "cloth",
+    "textures": "photo_carpet_white"
+  },
+  "gray_carpet": {
+    "sound": "cloth",
+    "textures": "photo_carpet_gray"
+  },
+  "red_carpet": {
+    "sound": "cloth",
+    "textures": "photo_carpet_red"
+  },
+  "blue_carpet": {
+    "sound": "cloth",
+    "textures": "photo_carpet_blue"
+  },
+  "black_carpet": {
+    "sound": "cloth",
+    "textures": "photo_carpet_black"
   }
 }

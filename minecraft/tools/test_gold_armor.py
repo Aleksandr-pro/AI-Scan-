@@ -53,7 +53,7 @@ class GoldArmorTest(unittest.TestCase):
     def test_full_bundle(self):
         with zipfile.ZipFile(BASE) as main,zipfile.ZipFile(OUTPUT) as outer:
             self.assertIsNone(main.testzip());self.assertIsNone(outer.testzip())
-            self.assertEqual(json.loads(main.read('manifest.json'))['header']['version'],[2,7,21])
+            self.assertEqual(json.loads(main.read('manifest.json'))['header']['version'],[2,7,22])
             with zipfile.ZipFile(io.BytesIO(outer.read(RP))) as rp:
                 for name in FILES|{'textures/blocks/barrel_side.png','textures/blocks/barrel_top.png','textures/models/armor/iron_1.png','textures/entity/shield.png','textures/blocks/lava_still.png'}:
                     self.assertEqual(main.read(name),rp.read(name),name)
@@ -64,8 +64,8 @@ class GoldArmorTest(unittest.TestCase):
         if BASELINE is None:self.skipTest('pass --baseline /path/to/v2.7.19.mcpack')
         with zipfile.ZipFile(BASELINE) as old,zipfile.ZipFile(BASE) as new:
             self.assertEqual(set(new.namelist()),set(old.namelist())|FILES)
-            manifest=json.loads(old.read('manifest.json'));manifest['header']['version']=[2,7,21]
-            for m in manifest['modules']:m['version']=[2,7,21]
+            manifest=json.loads(old.read('manifest.json'));manifest['header']['version']=[2,7,22]
+            for m in manifest['modules']:m['version']=[2,7,22]
             self.assertEqual(manifest,json.loads(new.read('manifest.json')))
             for name in set(old.namelist())-{'manifest.json'}:self.assertEqual(old.read(name),new.read(name),name)
 
