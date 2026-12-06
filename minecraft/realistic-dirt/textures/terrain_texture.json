@@ -1712,6 +1712,21 @@
     },
     "magma": {
       "textures": "textures/blocks/magma"
+    },
+    "photo_carpet_white": {
+      "textures": "textures/blocks/photo_carpet_white"
+    },
+    "photo_carpet_gray": {
+      "textures": "textures/blocks/photo_carpet_gray"
+    },
+    "photo_carpet_red": {
+      "textures": "textures/blocks/photo_carpet_red"
+    },
+    "photo_carpet_blue": {
+      "textures": "textures/blocks/photo_carpet_blue"
+    },
+    "photo_carpet_black": {
+      "textures": "textures/blocks/photo_carpet_black"
     }
   }
 }

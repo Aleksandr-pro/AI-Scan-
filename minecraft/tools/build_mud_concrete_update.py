@@ -17,9 +17,9 @@ import zipfile
 ROOT=Path('minecraft')
 SOURCE=ROOT/'realistic-dirt'
 PACK=ROOT/'realistic-dirt.mcpack'
-VERSION=[2,7,21]
+VERSION=[2,7,22]
 COLORS=('black','white','pink')
-NEW=('textures/blocks/magma.png', *(f'textures/models/armor/gold_{name}.png' for name in ('1','2')), *(f'textures/items/gold_{name}.png' for name in ('helmet','chestplate','leggings','boots')), *(f'textures/blocks/{name}.png' for name in ('barrel_side','barrel_bottom','barrel_top','barrel_top_open')), *(f'textures/models/armor/{name}.png' for name in ('iron_1','iron_2')), *(f'textures/items/iron_{name}.png' for name in ('helmet','chestplate','leggings','boots')), *(f'textures/blocks/{name}.png' for name in ('trapdoor','spruce_trapdoor','birch_trapdoor','jungle_trapdoor','acacia_trapdoor','dark_oak_trapdoor','mangrove_trapdoor')), 'textures/blocks/coarse_dirt.png','textures/blocks/dirt_with_roots.png','textures/blocks/packed_mud.png','textures/blocks/concrete_white.png',
+NEW=(*(f'textures/blocks/photo_carpet_{color}.png' for color in ('white','gray','red','blue','black')), 'textures/blocks/magma.png', *(f'textures/models/armor/gold_{name}.png' for name in ('1','2')), *(f'textures/items/gold_{name}.png' for name in ('helmet','chestplate','leggings','boots')), *(f'textures/blocks/{name}.png' for name in ('barrel_side','barrel_bottom','barrel_top','barrel_top_open')), *(f'textures/models/armor/{name}.png' for name in ('iron_1','iron_2')), *(f'textures/items/iron_{name}.png' for name in ('helmet','chestplate','leggings','boots')), *(f'textures/blocks/{name}.png' for name in ('trapdoor','spruce_trapdoor','birch_trapdoor','jungle_trapdoor','acacia_trapdoor','dark_oak_trapdoor','mangrove_trapdoor')), 'textures/blocks/coarse_dirt.png','textures/blocks/dirt_with_roots.png','textures/blocks/packed_mud.png','textures/blocks/concrete_white.png',
      'textures/blocks/concrete_red.png','textures/blocks/stripped_oak_log.png',
      'textures/blocks/stone_andesite.png','textures/blocks/flower_pot.png',
      'textures/blocks/oak_shelf.png','textures/blocks/copper_block.png',
@@ -60,6 +60,9 @@ def main():
                        ('barrel_bottom',['barrel_bottom','barrel_bottom']),
                        ('barrel_top',['barrel_top','barrel_top_open'])):
         terrain['texture_data'][name]={'textures':[f'textures/blocks/{p}' for p in paths]}
+    # Give modern carpet blocks independent atlas slots; do not alter wool.
+    for color in ('white','gray','red','blue','black'):
+        terrain['texture_data'][f'photo_carpet_{color}']={'textures':f'textures/blocks/photo_carpet_{color}'}
     # Vanilla magma flipbook uses this slot and three 10-tick frames.
     terrain['texture_data']['magma']={'textures':'textures/blocks/magma'}
     # Vanilla fluid UV mapping; existing vanilla flipbook entries animate them.
@@ -84,6 +87,9 @@ def main():
     terrain_path.write_text(json.dumps(terrain,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     blocks_path=SOURCE/'blocks.json'
     blocks=json.loads(blocks_path.read_text(encoding='utf-8'))
+    # Modern colored carpets: only the texture key changes, not sound or shape.
+    for color in ('white','gray','red','blue','black'):
+        blocks[f'{color}_carpet']={'sound':'cloth','textures':f'photo_carpet_{color}'}
     # Keep vanilla magma sound and isotropic block rendering.
     blocks['magma']={'isotropic':True,'sound':'stone','textures':'magma'}
     # Preserve the vanilla directional assignment; north is the unrotated lid.

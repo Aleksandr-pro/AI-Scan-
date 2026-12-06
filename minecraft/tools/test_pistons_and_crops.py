@@ -12,7 +12,7 @@ from build_complete_snow_bundle import BASE, png_semantic_content
 from build_complete_water_bundle import OUTPUT,RP,BP
 
 BASELINE=None
-VERSION=[2,7,21]
+VERSION=[2,7,22]
 ROOT=Path('minecraft')
 PISTONS={'textures/blocks/'+x+'.png' for x in ('piston_side','piston_bottom','piston_inner','piston_top_normal','piston_top_sticky')}|{'textures/entity/pistonarm/pistonArm.png','textures/entity/pistonarm/pistonArmSticky.png'}
 KEYS=('wheat','carrots','potatoes','beetroot','piston_top','piston_top_normal','piston_top_sticky','piston_side','piston_bottom')

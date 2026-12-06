@@ -47,7 +47,7 @@ class MagmaTest(unittest.TestCase):
     def test_complete_bundle(self):
         with zipfile.ZipFile(BASE) as main,zipfile.ZipFile(OUTPUT) as full:
             self.assertIsNone(main.testzip());self.assertIsNone(full.testzip())
-            self.assertEqual(json.loads(main.read('manifest.json'))['header']['version'],[2,7,21])
+            self.assertEqual(json.loads(main.read('manifest.json'))['header']['version'],[2,7,22])
             with zipfile.ZipFile(io.BytesIO(full.read(RP))) as rp:
                 for name in {FILE,'textures/blocks/lava_still.png','textures/blocks/lava_flow.png','textures/blocks/barrel_top.png','textures/models/armor/gold_1.png','textures/entity/shield.png'}:
                     self.assertEqual(main.read(name),rp.read(name),name)
@@ -58,8 +58,8 @@ class MagmaTest(unittest.TestCase):
         if BASELINE is None:self.skipTest('pass --baseline /path/to/v2.7.20.mcpack')
         with zipfile.ZipFile(BASELINE) as old,zipfile.ZipFile(BASE) as new:
             self.assertEqual(set(new.namelist()),set(old.namelist())|{FILE})
-            manifest=json.loads(old.read('manifest.json'));manifest['header']['version']=[2,7,21]
-            for m in manifest['modules']:m['version']=[2,7,21]
+            manifest=json.loads(old.read('manifest.json'));manifest['header']['version']=[2,7,22]
+            for m in manifest['modules']:m['version']=[2,7,22]
             self.assertEqual(manifest,json.loads(new.read('manifest.json')))
             atlas=json.loads(old.read('textures/terrain_texture.json'))
             atlas['texture_data']['magma']=data(ROOT/'catalog-source/bedrock-1.26.30.5/vanilla-terrain.json')['texture_data']['magma']
