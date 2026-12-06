@@ -17,9 +17,9 @@ import zipfile
 ROOT=Path('minecraft')
 SOURCE=ROOT/'realistic-dirt'
 PACK=ROOT/'realistic-dirt.mcpack'
-VERSION=[2,7,19]
+VERSION=[2,7,20]
 COLORS=('black','white','pink')
-NEW=(*(f'textures/blocks/{name}.png' for name in ('barrel_side','barrel_bottom','barrel_top','barrel_top_open')), *(f'textures/models/armor/{name}.png' for name in ('iron_1','iron_2')), *(f'textures/items/iron_{name}.png' for name in ('helmet','chestplate','leggings','boots')), *(f'textures/blocks/{name}.png' for name in ('trapdoor','spruce_trapdoor','birch_trapdoor','jungle_trapdoor','acacia_trapdoor','dark_oak_trapdoor','mangrove_trapdoor')), 'textures/blocks/coarse_dirt.png','textures/blocks/dirt_with_roots.png','textures/blocks/packed_mud.png','textures/blocks/concrete_white.png',
+NEW=(*(f'textures/models/armor/gold_{name}.png' for name in ('1','2')), *(f'textures/items/gold_{name}.png' for name in ('helmet','chestplate','leggings','boots')), *(f'textures/blocks/{name}.png' for name in ('barrel_side','barrel_bottom','barrel_top','barrel_top_open')), *(f'textures/models/armor/{name}.png' for name in ('iron_1','iron_2')), *(f'textures/items/iron_{name}.png' for name in ('helmet','chestplate','leggings','boots')), *(f'textures/blocks/{name}.png' for name in ('trapdoor','spruce_trapdoor','birch_trapdoor','jungle_trapdoor','acacia_trapdoor','dark_oak_trapdoor','mangrove_trapdoor')), 'textures/blocks/coarse_dirt.png','textures/blocks/dirt_with_roots.png','textures/blocks/packed_mud.png','textures/blocks/concrete_white.png',
      'textures/blocks/concrete_red.png','textures/blocks/stripped_oak_log.png',
      'textures/blocks/stone_andesite.png','textures/blocks/flower_pot.png',
      'textures/blocks/oak_shelf.png','textures/blocks/copper_block.png',
