@@ -188,5 +188,17 @@
   "black_carpet": {
     "sound": "cloth",
     "textures": "photo_carpet_black"
+  },
+  "iron_door": {
+    "sound": "iron",
+    "textures": {
+      "down": "door_lower",
+      "side": "door_upper",
+      "up": "door_lower"
+    }
+  },
+  "iron_trapdoor": {
+    "sound": "iron",
+    "textures": "iron_trapdoor"
   }
 }

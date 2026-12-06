@@ -20,8 +20,8 @@ from build_complete_snow_bundle import (ROOT, OUTPUT as OLD_BUNDLE, RP_UUID, BP_
 WATER=ROOT/'realistic-water-three-photos.mcpack'
 COMPAT=ROOT/'grass-water-compat.mcpack'
 OUTPUT=ROOT/'realistic-complete-water.mcaddon'
-VERSION=[1,0,17]
-OLD_VERSION=[1,0,15]
+VERSION=[1,0,18]
+OLD_VERSION=[1,0,16]
 RP='realistic-snow-resources.mcpack'
 BP='realistic-snow-behavior.mcpack'
 WATER_TEXTURES={'textures/blocks/water_still_grey.png','textures/blocks/water_flow_grey.png'}

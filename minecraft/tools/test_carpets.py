@@ -46,7 +46,7 @@ class CarpetTest(unittest.TestCase):
     def test_complete_bundle(self):
         with zipfile.ZipFile(BASE) as main,zipfile.ZipFile(OUTPUT) as full:
             self.assertIsNone(main.testzip());self.assertIsNone(full.testzip())
-            self.assertEqual(json.loads(main.read('manifest.json'))['header']['version'],[2,7,22])
+            self.assertEqual(json.loads(main.read('manifest.json'))['header']['version'],[2,7,23])
             with zipfile.ZipFile(io.BytesIO(full.read(RP))) as rp:
                 for name in FILES|{'blocks.json','textures/terrain_texture.json','textures/blocks/wool_colored_white.png','textures/blocks/magma.png','textures/blocks/barrel_top.png','textures/models/armor/gold_1.png','textures/entity/shield.png'}:
                     self.assertEqual(main.read(name),rp.read(name),name)
@@ -57,8 +57,8 @@ class CarpetTest(unittest.TestCase):
         if BASELINE is None:self.skipTest('pass --baseline /path/to/v2.7.21.mcpack')
         with zipfile.ZipFile(BASELINE) as old,zipfile.ZipFile(BASE) as new:
             self.assertEqual(set(new.namelist()),set(old.namelist())|FILES)
-            manifest=json.loads(old.read('manifest.json'));manifest['header']['version']=[2,7,22]
-            for module in manifest['modules']:module['version']=[2,7,22]
+            manifest=json.loads(old.read('manifest.json'));manifest['header']['version']=[2,7,23]
+            for module in manifest['modules']:module['version']=[2,7,23]
             self.assertEqual(manifest,json.loads(new.read('manifest.json')))
             atlas=json.loads(old.read('textures/terrain_texture.json'));blocks=json.loads(old.read('blocks.json'))
             for color in COLORS:
