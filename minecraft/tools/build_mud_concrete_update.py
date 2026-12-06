@@ -17,9 +17,9 @@ import zipfile
 ROOT=Path('minecraft')
 SOURCE=ROOT/'realistic-dirt'
 PACK=ROOT/'realistic-dirt.mcpack'
-VERSION=[2,7,18]
+VERSION=[2,7,19]
 COLORS=('black','white','pink')
-NEW=(*(f'textures/models/armor/{name}.png' for name in ('iron_1','iron_2')), *(f'textures/items/iron_{name}.png' for name in ('helmet','chestplate','leggings','boots')), *(f'textures/blocks/{name}.png' for name in ('trapdoor','spruce_trapdoor','birch_trapdoor','jungle_trapdoor','acacia_trapdoor','dark_oak_trapdoor','mangrove_trapdoor')), 'textures/blocks/coarse_dirt.png','textures/blocks/dirt_with_roots.png','textures/blocks/packed_mud.png','textures/blocks/concrete_white.png',
+NEW=(*(f'textures/blocks/{name}.png' for name in ('barrel_side','barrel_bottom','barrel_top','barrel_top_open')), *(f'textures/models/armor/{name}.png' for name in ('iron_1','iron_2')), *(f'textures/items/iron_{name}.png' for name in ('helmet','chestplate','leggings','boots')), *(f'textures/blocks/{name}.png' for name in ('trapdoor','spruce_trapdoor','birch_trapdoor','jungle_trapdoor','acacia_trapdoor','dark_oak_trapdoor','mangrove_trapdoor')), 'textures/blocks/coarse_dirt.png','textures/blocks/dirt_with_roots.png','textures/blocks/packed_mud.png','textures/blocks/concrete_white.png',
      'textures/blocks/concrete_red.png','textures/blocks/stripped_oak_log.png',
      'textures/blocks/stone_andesite.png','textures/blocks/flower_pot.png',
      'textures/blocks/oak_shelf.png','textures/blocks/copper_block.png',
@@ -54,6 +54,12 @@ def main():
     # Vanilla trapdoor identifiers use the full texture on a thin vanilla slab.
     for name in ('trapdoor','spruce_trapdoor','birch_trapdoor','jungle_trapdoor','acacia_trapdoor','dark_oak_trapdoor','mangrove_trapdoor'):
         terrain['texture_data'][name]={'textures':f'textures/blocks/{name}'}
+    # Vanilla barrel slots use two variants for closed/open state, and the
+    # engine rotates the barrel block's north-facing lid with its direction.
+    for name,paths in (('barrel_side',['barrel_side','barrel_side']),
+                       ('barrel_bottom',['barrel_bottom','barrel_bottom']),
+                       ('barrel_top',['barrel_top','barrel_top_open'])):
+        terrain['texture_data'][name]={'textures':[f'textures/blocks/{p}' for p in paths]}
     # Vanilla fluid UV mapping; existing vanilla flipbook entries animate them.
     terrain['texture_data']['still_lava']={'textures':'textures/blocks/lava_still'}
     terrain['texture_data']['flowing_lava']={'quad':1,'textures':'textures/blocks/lava_flow'}
@@ -76,6 +82,9 @@ def main():
     terrain_path.write_text(json.dumps(terrain,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     blocks_path=SOURCE/'blocks.json'
     blocks=json.loads(blocks_path.read_text(encoding='utf-8'))
+    # Preserve the vanilla directional assignment; north is the unrotated lid.
+    blocks['barrel']={'sound':'wood','textures':{'down':'barrel_side','east':'barrel_side',
+        'north':'barrel_top','south':'barrel_bottom','up':'barrel_side','west':'barrel_side'}}
     for color in COLORS:
         face=f'photo_stained_glass_{color}'
         edge=f'{face}_pane_edge'

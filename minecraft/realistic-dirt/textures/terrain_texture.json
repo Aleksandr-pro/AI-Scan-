@@ -1691,6 +1691,24 @@
     },
     "mangrove_trapdoor": {
       "textures": "textures/blocks/mangrove_trapdoor"
+    },
+    "barrel_side": {
+      "textures": [
+        "textures/blocks/barrel_side",
+        "textures/blocks/barrel_side"
+      ]
+    },
+    "barrel_bottom": {
+      "textures": [
+        "textures/blocks/barrel_bottom",
+        "textures/blocks/barrel_bottom"
+      ]
+    },
+    "barrel_top": {
+      "textures": [
+        "textures/blocks/barrel_top",
+        "textures/blocks/barrel_top_open"
+      ]
     }
   }
 }
