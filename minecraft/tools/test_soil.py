@@ -50,8 +50,8 @@ class SoilTest(unittest.TestCase):
         if BASELINE is None:self.skipTest('pass --baseline /path/to/v2.7.15.mcpack')
         with zipfile.ZipFile(BASELINE) as old, zipfile.ZipFile(BASE) as new:
             self.assertEqual(set(new.namelist()),set(old.namelist())|FILES)
-            manifest=json.loads(old.read('manifest.json'));manifest['header']['version']=[2,7,20]
-            for module in manifest['modules']:module['version']=[2,7,20]
+            manifest=json.loads(old.read('manifest.json'));manifest['header']['version']=[2,7,21]
+            for module in manifest['modules']:module['version']=[2,7,21]
             self.assertEqual(manifest,json.loads(new.read('manifest.json')))
             atlas=json.loads(old.read('textures/terrain_texture.json'))
             for key in KEYS:atlas['texture_data'][key]=vanilla()[key]

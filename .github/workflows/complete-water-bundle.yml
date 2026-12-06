@@ -12,6 +12,8 @@ on:
       - 'minecraft/tools/test_complete_water_bundle.py'
       - 'minecraft/vanilla-client-biomes-1.26.30.5/**'
       - 'minecraft/ice-reference/**'
+      - 'minecraft/magma-reference/**'
+      - 'minecraft/tools/*magma.py'
       - 'minecraft/gold-armor-reference/**'
       - 'minecraft/tools/*gold_armor.py'
       - 'minecraft/barrel-reference/**'
@@ -62,6 +64,8 @@ on:
       - 'minecraft/tools/test_complete_water_bundle.py'
       - 'minecraft/vanilla-client-biomes-1.26.30.5/**'
       - 'minecraft/ice-reference/**'
+      - 'minecraft/magma-reference/**'
+      - 'minecraft/tools/*magma.py'
       - 'minecraft/gold-armor-reference/**'
       - 'minecraft/tools/*gold_armor.py'
       - 'minecraft/barrel-reference/**'
@@ -127,6 +131,7 @@ jobs:
       - run: python minecraft/tools/test_trapdoors.py -v
       - run: python minecraft/tools/test_iron_armor.py -v
       - run: python minecraft/tools/test_gold_armor.py -v
+      - run: python minecraft/tools/test_magma.py -v
       - run: python minecraft/tools/test_barrel.py -v
       - run: python minecraft/tools/test_shield.py -v
       - name: Publish immutable release asset
@@ -135,7 +140,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          tag=realistic-complete-water-v1.0.15
+          tag=realistic-complete-water-v1.0.16
           target="$GITHUB_SHA"
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             target="${{ github.event.pull_request.head.sha }}"
@@ -146,5 +151,5 @@ jobs:
           fi
           gh release create "$tag" minecraft/realistic-complete-water.mcaddon \
             --target "$target" \
-            --title 'Текстурпак, вода и следы — v1.0.15' \
-            --notes 'Единый комплект с водой, совместимостью травы следами игроков на снегу и песке а также лавой, мечами, поршнями, семью люками, железной бронёй, исправленными сторонами щита, бочкой и золотой бронёй по фотографиям. Результат в игре не проверен.'
+            --title 'Текстурпак, вода и следы — v1.0.16' \
+            --notes 'Единый комплект с водой, совместимостью травы следами игроков на снегу и песке а также лавой, мечами, поршнями, семью люками, железной бронёй, исправленными сторонами щита, бочкой, золотой бронёй и магмовым блоком по фотографиям. Результат в игре не проверен.'
