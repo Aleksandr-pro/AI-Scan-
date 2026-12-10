@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Starling — обычная графика (тест)",
+    "description": "Дымка, солнце и анимированная вода. Без Vibrant Visuals.",
+    "uuid": "40a100e5-2725-4819-b00f-eab8a84ad0ac",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "3c38c522-c110-4562-aa1f-841795a59d9c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
