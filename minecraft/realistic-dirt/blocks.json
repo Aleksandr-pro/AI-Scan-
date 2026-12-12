@@ -200,5 +200,10 @@
   "iron_trapdoor": {
     "sound": "iron",
     "textures": "iron_trapdoor"
+  },
+  "sculk": {
+    "isotropic": true,
+    "sound": "sculk",
+    "textures": "sculk"
   }
 }

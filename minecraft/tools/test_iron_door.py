@@ -56,7 +56,7 @@ class IronDoorTest(unittest.TestCase):
     def test_complete_bundle(self):
         with zipfile.ZipFile(BASE) as main,zipfile.ZipFile(OUTPUT) as full:
             self.assertIsNone(main.testzip());self.assertIsNone(full.testzip())
-            self.assertEqual(json.loads(main.read('manifest.json'))['header']['version'],[2,7,23])
+            self.assertEqual(json.loads(main.read('manifest.json'))['header']['version'],[2,7,24])
             with zipfile.ZipFile(io.BytesIO(full.read(RP))) as rp:
                 for name in FILES|{'blocks.json','textures/terrain_texture.json','textures/blocks/photo_carpet_white.png','textures/blocks/magma.png','textures/models/armor/gold_1.png','textures/entity/shield.png'}:
                     self.assertEqual(main.read(name),rp.read(name),name)
@@ -67,8 +67,8 @@ class IronDoorTest(unittest.TestCase):
         if BASELINE is None:self.skipTest('pass --baseline /path/to/v2.7.22.mcpack')
         with zipfile.ZipFile(BASELINE) as old,zipfile.ZipFile(BASE) as new:
             self.assertEqual(set(new.namelist()),set(old.namelist())|FILES)
-            m=json.loads(old.read('manifest.json'));m['header']['version']=[2,7,23]
-            for module in m['modules']:module['version']=[2,7,23]
+            m=json.loads(old.read('manifest.json'));m['header']['version']=[2,7,24]
+            for module in m['modules']:module['version']=[2,7,24]
             self.assertEqual(m,json.loads(new.read('manifest.json')))
             vanilla=data(ROOT/'catalog-source/bedrock-1.26.30.5/vanilla-blocks.json')
             blocks=json.loads(old.read('blocks.json'))

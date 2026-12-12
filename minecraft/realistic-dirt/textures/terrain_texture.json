@@ -1730,6 +1730,9 @@
     },
     "iron_trapdoor": {
       "textures": "textures/blocks/iron_trapdoor"
+    },
+    "sculk": {
+      "textures": "textures/blocks/sculk"
     }
   }
 }

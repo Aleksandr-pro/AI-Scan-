@@ -17,9 +17,9 @@ import zipfile
 ROOT=Path('minecraft')
 SOURCE=ROOT/'realistic-dirt'
 PACK=ROOT/'realistic-dirt.mcpack'
-VERSION=[2,7,23]
+VERSION=[2,7,24]
 COLORS=('black','white','pink')
-NEW=('textures/blocks/door_iron_upper.png','textures/blocks/door_iron_lower.png','textures/blocks/iron_trapdoor.png','textures/items/door_iron.png', *(f'textures/blocks/photo_carpet_{color}.png' for color in ('white','gray','red','blue','black')), 'textures/blocks/magma.png', *(f'textures/models/armor/gold_{name}.png' for name in ('1','2')), *(f'textures/items/gold_{name}.png' for name in ('helmet','chestplate','leggings','boots')), *(f'textures/blocks/{name}.png' for name in ('barrel_side','barrel_bottom','barrel_top','barrel_top_open')), *(f'textures/models/armor/{name}.png' for name in ('iron_1','iron_2')), *(f'textures/items/iron_{name}.png' for name in ('helmet','chestplate','leggings','boots')), *(f'textures/blocks/{name}.png' for name in ('trapdoor','spruce_trapdoor','birch_trapdoor','jungle_trapdoor','acacia_trapdoor','dark_oak_trapdoor','mangrove_trapdoor')), 'textures/blocks/coarse_dirt.png','textures/blocks/dirt_with_roots.png','textures/blocks/packed_mud.png','textures/blocks/concrete_white.png',
+NEW=('textures/blocks/sculk.png','textures/blocks/door_iron_upper.png','textures/blocks/door_iron_lower.png','textures/blocks/iron_trapdoor.png','textures/items/door_iron.png', *(f'textures/blocks/photo_carpet_{color}.png' for color in ('white','gray','red','blue','black')), 'textures/blocks/magma.png', *(f'textures/models/armor/gold_{name}.png' for name in ('1','2')), *(f'textures/items/gold_{name}.png' for name in ('helmet','chestplate','leggings','boots')), *(f'textures/blocks/{name}.png' for name in ('barrel_side','barrel_bottom','barrel_top','barrel_top_open')), *(f'textures/models/armor/{name}.png' for name in ('iron_1','iron_2')), *(f'textures/items/iron_{name}.png' for name in ('helmet','chestplate','leggings','boots')), *(f'textures/blocks/{name}.png' for name in ('trapdoor','spruce_trapdoor','birch_trapdoor','jungle_trapdoor','acacia_trapdoor','dark_oak_trapdoor','mangrove_trapdoor')), 'textures/blocks/coarse_dirt.png','textures/blocks/dirt_with_roots.png','textures/blocks/packed_mud.png','textures/blocks/concrete_white.png',
      'textures/blocks/concrete_red.png','textures/blocks/stripped_oak_log.png',
      'textures/blocks/stone_andesite.png','textures/blocks/flower_pot.png',
      'textures/blocks/oak_shelf.png','textures/blocks/copper_block.png',
@@ -63,6 +63,8 @@ def main():
     # Give modern carpet blocks independent atlas slots; do not alter wool.
     for color in ('white','gray','red','blue','black'):
         terrain['texture_data'][f'photo_carpet_{color}']={'textures':f'textures/blocks/photo_carpet_{color}'}
+    # Ordinary sculk only; its vanilla 4-frame flipbook is not overridden.
+    terrain['texture_data']['sculk']={'textures':'textures/blocks/sculk'}
     # Vanilla magma flipbook uses this slot and three 10-tick frames.
     terrain['texture_data']['magma']={'textures':'textures/blocks/magma'}
     # Iron trapdoor's vanilla slot; the door uses vanilla upper/lower arrays.
@@ -95,6 +97,8 @@ def main():
     # Modern colored carpets: only the texture key changes, not sound or shape.
     for color in ('white','gray','red','blue','black'):
         blocks[f'{color}_carpet']={'sound':'cloth','textures':f'photo_carpet_{color}'}
+    # Preserve vanilla sculk sound and isotropic face orientation.
+    blocks['sculk']={'isotropic':True,'sound':'sculk','textures':'sculk'}
     # Keep vanilla magma sound and isotropic block rendering.
     blocks['magma']={'isotropic':True,'sound':'stone','textures':'magma'}
     # Preserve the vanilla directional assignment; north is the unrotated lid.
